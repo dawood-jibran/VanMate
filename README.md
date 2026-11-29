@@ -38,6 +38,11 @@ Unlike expensive enterprise school-bus fleet software requiring dedicated GPS ha
 
 ---
 
+## Live Deployment (GitHub Pages)
+
+- **Live Application URL:** <https://dawood-jibran.github.io/VanMate/>
+- **Team Members:** Muhammad Dawood (`25F-3002`), Dawood Khalid (`25F-3060`) — Section BSE-3B, FAST-NUCES
+
 ## 📂 Project Structure & Tech Stack
 
 VanMate is built using lightweight, zero-dependency **Vanilla HTML5, CSS3, and JavaScript (ES6+)** with client-side persistence (`localStorage`) for instant offline-first responsiveness on low-cost smartphones.
