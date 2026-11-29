@@ -1,0 +1,2 @@
+# VanMate
+VanMate is a simple, mobile-friendly web application tailored for small private van operators who transport children to educational institutions. It replaces error-prone manual management methods like notebooks and WhatsApp groups with a unified, reliable platform. By combining student rosters, trip attendance, absence reporting, fee records, and live updates, VanMate keeps drivers organized while providing parents with crucial safety and status notifications.
