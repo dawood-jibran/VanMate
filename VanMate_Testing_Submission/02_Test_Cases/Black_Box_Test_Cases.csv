@@ -1,0 +1,46 @@
+ID,Module,Scenario,Test input / precondition,Expected result,Actual / Status
+BB-01,Authentication,Sign in using a valid demo account,Parent demo email and correct password,Parent dashboard opens; signed-in role is Parent.,"PASS — Session role=parent, hash=#/home, heading rendered."
+BB-02,Authentication,Sign in using an incorrect password,Valid demo email and incorrect password,Login is rejected with an invalid-credentials message.,"PASS — Login rejected; alert: ""Invalid credentials. Check your email or phone and password."""
+BB-03,Authentication,Sign in using an unregistered contact,Unregistered email and password,Login is rejected; no session is created.,"PASS — Login rejected; alert: ""Invalid credentials. Check your email or phone and password."""
+BB-04,Authentication,Submit empty login fields,Blank contact and password,Required-field or credential validation prevents login.,"PASS — HTML5 required attribute blocked empty submission (NATIVE_VALIDATION: Field ""contact"" is required)."
+BB-05,Registration,Register with valid details,"Valid name, email/phone, role and password of at least 8 characters",Account is created and user is directed to login.,"PASS — Account created, toast: ""Account created. Sign in to continue."", redirected to #/login/parent."
+BB-06,Registration,Register a duplicate account,Existing contact and same role,Registration is rejected with duplicate-account message.,"PASS — Duplicate rejected; alert: ""An account already uses those details for this role."""
+BB-07,Registration,Register with short password,Password with 7 characters,Registration is rejected.,"PASS — HTML5 minlength=8 blocked 7-char password (NATIVE_VALIDATION: Field ""password"" shorter than minlength=8)."
+BB-08,Session,Sign out / switch role,Use sign-out or role-switch control,Current session is cleared and protected role view is no longer active.,PASS — Session cleared; navigated to #/welcome.
+BB-09,Child management,Add child with valid details,"Name, school and grade supplied",Child record is saved and shown in the parent view.,"PASS — Child ""Hira Ali"" saved; redirected to #/children."
+BB-10,Child management,Add child with missing name,Blank child name,Operation is rejected with a required-name message.,"PASS — HTML5 required blocked blank name (NATIVE_VALIDATION: Field ""name"" is required)."
+BB-11,Van search,Search for an existing van,Known van ID or matching query,Matching van/result is displayed.,PASS — Filtered results show VM-204 and exclude VM-317.
+BB-12,Van search,Search for a non-existing van,Unmatched query,No matching result is shown.,"PASS — Displayed ""No matching vans""."
+BB-13,Seat request,Request a seat using valid selections,"Parent's child, existing van and valid pickup stop; capacity available",Pending seat request is created.,PASS — Pending seat request created for Bilal; redirected to #/requests.
+BB-14,Seat request,Request another seat for a child with an active request,Child already has Pending or Approved request,Duplicate request is rejected.,"PASS — Duplicate rejected; alert: ""This child already has a seat or a pending request."""
+BB-15,Seat request,Request a seat in a full van,Valid child/stop; van capacity already reached,Request is rejected as full.,"PASS — Displayed ""Van full"" badge and disabled Request seat button."
+BB-16,Seat request,Select a stop not belonging to the selected van,Valid child and van; invalid stop,Request is rejected as invalid selection.,"PASS — Rejected invalid stop; alert: ""Choose a valid child, van and pickup stop."""
+BB-17,Seat review,Approve a pending seat request,Existing Pending request; capacity available,Request status changes to Approved.,"PASS — Seat status updated to Approved; toast: ""Seat approved. Roster updated."""
+BB-18,Seat review,Reject a pending seat request,Existing Pending request,Request status changes to Rejected.,"PASS — Seat status updated to Rejected; toast: ""Request rejected."""
+BB-19,Trip,Start a valid trip,Existing van and Morning or Afternoon run; no active trip,Trip is created and active trip information appears.,PASS — Active trip created for VM-204 Morning; navigated to #/active-trip.
+BB-20,Trip,Start a second trip while one is active,Existing active trip and another valid van/run,Second trip is rejected.,"PASS — Blocked duplicate trip start; UI displays ""Trip already active""."
+BB-21,Attendance,Mark a waiting student as boarded,Active trip roster entry with Waiting status,Student status changes to Boarded.,PASS — Sara Ali marked Boarded.
+BB-22,Attendance,Mark a waiting student absent,Active trip roster entry with Waiting status,Student status changes to Not present.,PASS — Hamza Shah marked Not present.
+BB-23,Attendance,Drop a boarded student,Active trip roster entry with Boarded status,Student status changes to Dropped.,PASS — Sara Ali marked Dropped.
+BB-24,Attendance,Attempt to drop a student who has not boarded,Roster entry still Waiting,Action is rejected as unavailable.,PASS — Mark dropped button is not rendered for Waiting students.
+BB-25,Trip,End an active trip,Active trip,Trip is closed/archived and is no longer active.,PASS — Trip archived to trips[0]; active trip cleared; navigated to #/trip-record/ffb9c914-bfef-4659-b868-c4e4a27cde7c.
+BB-26,Absence,Report absence for an approved rider,"Approved child, valid date and Morning/Afternoon run",Absence is saved with Confirmed or Late notice status depending on cutoff/trip state.,"PASS — Absence saved with status ""Confirmed"" for 2026-12-04."
+BB-27,Absence,Report absence for a past date,Approved child and date before current date,Request is rejected.,"PASS — Past date rejected; alert: ""Choose an approved rider, a valid date and a run."""
+BB-28,Absence,Submit duplicate absence,"Same child, date and run already reported",Duplicate absence is rejected.,"PASS — Duplicate absence rejected; alert: ""This absence was already reported."""
+BB-29,Absence,Report absence for a child without an approved seat,Child without Approved seat,Request is rejected.,"PASS — Absence form withheld; displayed ""No approved seats""."
+BB-30,Absence,Submit absence after run cutoff or trip start,Approved child; date/run already at cutoff or trip started,Absence is recorded as Late notice if all other validation passes.,"PASS — Absence recorded as ""Late notice""; toast: ""Late notice saved. The driver is not obliged to wait."""
+BB-31,Fees,Record a valid partial payment,Approved child; valid month; amount within outstanding balance,Payment is recorded and receipt/reference is generated.,"PASS — Partial payment PKR 500 recorded; remaining balance PKR 1,000."
+BB-32,Fees,Record zero payment,Amount 0,Payment is rejected.,"PASS — HTML5 min=1 blocked zero payment (NATIVE_VALIDATION: Field ""amount"" < min=1)."
+BB-33,Fees,Record negative payment,Amount -100,Payment is rejected.,"PASS — HTML5 min=1 blocked negative payment (NATIVE_VALIDATION: Field ""amount"" < min=1)."
+BB-34,Fees,Pay more than outstanding balance,Amount greater than ledger balance,Payment is rejected.,"PASS — Overpayment rejected; alert: ""Enter an amount between PKR 1 and the remaining balance of PKR 1,000."""
+BB-35,Fees,Pay exact remaining balance,Amount equals outstanding balance,Payment is recorded; remaining balance becomes zero.,"PASS — Exact balance PKR 1,000 recorded; remaining balance is PKR 0."
+BB-36,Fees,View an existing receipt,Existing receipt/reference,Receipt details are displayed.,PASS — Receipt VM-R108 displayed for Sara Ali.
+BB-37,Fees,View a non-existing receipt,Unknown receipt/reference,Receipt is unavailable or not found.,"PASS — Displayed ""Page unavailable"" fallback."
+BB-38,Safety/reporting,Submit an incident/complaint with details,Non-empty incident description,Report is saved and appropriate confirmation is displayed.,"PASS — Report logged; toast: ""Your report was sent to transport management."""
+BB-39,Safety/reporting,Submit an empty incident/complaint,Blank required description,Submission is prevented or rejected.,"PASS — HTML5 required blocked empty complaint (NATIVE_VALIDATION: Field ""detail"" is required)."
+BB-40,Announcements,Create/send a valid announcement,Non-empty announcement text and valid audience,Announcement is recorded and shown to intended recipients.,PASS — Announcement stored and targeted to van parents.
+BB-41,Reports,Generate report for valid date range,Start date on/before end date,Report is generated for selected range.,PASS — Fees report generated on #/results showing VM-R108.
+BB-42,Reports,Generate report with reversed date range,Start date after end date,Invalid range is rejected.,"PASS — Reversed date range rejected; alert: ""The start date must come before the end date."""
+BB-43,SOS,Open SOS without an active trip,No active trip,Application refuses to open/send emergency alert and explains trip is required.,"PASS — SOS button absent without active trip; direct call throws ""Start a trip before sending an emergency alert.""."
+BB-44,SOS,Cancel SOS during countdown,Active trip; open SOS dialog; select Cancel before send,No emergency report is created.,PASS — SOS dialog closed on Cancel; 0 emergency reports created.
+BB-45,SOS,Confirm SOS alert,Active trip; select Send now or allow countdown to complete,Emergency report and alert/notification are recorded.,"PASS — Emergency report and alert recorded (""Flat tire"")."

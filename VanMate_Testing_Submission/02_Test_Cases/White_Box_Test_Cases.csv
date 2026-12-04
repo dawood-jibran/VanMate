@@ -1,0 +1,41 @@
+ID,Function,Scenario,Path / condition exercised,Expected internal result,Actual / Status
+WT-01,signIn,"Valid role, demo contact and demo password",Role exists; demo email and password condition TRUE,Demo session is stored; navigation to home occurs.,PASS — Demo session created for driver; navigated to #/home.
+WT-02,signIn,"Valid role/contact, incorrect demo password and no matching account",Demo condition FALSE; account lookup fails,Invalid credentials error is thrown.,"PASS — Threw ""Invalid credentials. Check your email or phone and password.""."
+WT-03,signIn,Non-demo registered account with correct password,Demo condition FALSE; account found; hash matches,User session is stored and home view opens.,PASS — Hash matched; session stored for Test User.
+WT-04,signIn,Registered account with incorrect password,Account found; hash comparison FALSE,Invalid credentials error is thrown.,"PASS — Hash mismatch threw ""Invalid credentials. Check your email or phone and password.""."
+WT-05,signIn,Invalid role,"Object.hasOwn(names, role) FALSE",Choose-a-sign-in-role error is thrown.,"PASS — Threw ""Choose a sign-in role.""."
+WT-06,register,Valid registration details,Required fields pass; contact regex passes; role valid; password length >=8; duplicate check FALSE,Salt/hash generated and account appended.,PASS — Salt & SHA-256 hash generated and account appended.
+WT-07,register,Password shorter than 8 characters,Password length condition TRUE for rejection,Registration error is thrown.,"PASS — Threw ""Choose a role and use at least eight characters for the password.""."
+WT-08,register,Invalid contact format,Contact regex test FALSE,Invalid contact error is thrown.,"PASS — Threw ""Enter a valid email address or phone number.""."
+WT-09,register,Duplicate demo contact or same-role account contact,Duplicate-account condition TRUE,Account is not appended; duplicate error is thrown.,"PASS — Duplicate threw ""An account already uses those details for this role.""."
+WT-10,submitSeat,"Valid child, van and stop; capacity available; no active request",Initial validation passes; capacity comparison FALSE; duplicate check FALSE,Seat request inserted with Pending status.,PASS — Pending seat inserted.
+WT-11,submitSeat,"Invalid child, van or stop",Initial invalid-selection condition TRUE,Function throws invalid-selection error.,"PASS — Threw ""Choose a valid child, van and pickup stop.""."
+WT-12,submitSeat,Van capacity reached,"capacity(s,van) >= van.capacity TRUE",Function throws full-van error.,"PASS — Threw ""This van is full.""."
+WT-13,submitSeat,Child already has Pending or Approved request,Duplicate request predicate TRUE,Function throws duplicate-request error.,"PASS — Threw ""This child already has a seat or a pending request.""."
+WT-14,submitAbsence,"Approved rider, valid date/run, no duplicate; before cutoff",Seat exists; validation passes; duplicate FALSE; late condition FALSE,Absence inserted with Confirmed status.,"PASS — Returned ""Confirmed"" and inserted absence."
+WT-15,submitAbsence,"No approved seat, past date or invalid run",Combined validation condition TRUE,Function throws validation error.,"PASS — Threw ""Choose an approved rider, a valid date and a run.""."
+WT-16,submitAbsence,Same child/date/run already exists,Duplicate absence predicate TRUE,Function throws duplicate-absence error.,"PASS — Threw ""This absence was already reported.""."
+WT-17,submitAbsence,Run cutoff passed or matching trip started,Late-status condition TRUE,Absence inserted with Late notice status.,"PASS — Returned ""Late notice""."
+WT-18,updateRoute,Valid van/capacity and at least two unique complete stops,Capacity validation FALSE; pair mismatch FALSE; minimum/uniqueness check FALSE; retained-stop check FALSE,"Van route, capacity and stops are updated.","PASS — Van capacity=15, route=""Updated Run""."
+WT-19,updateRoute,"Capacity is non-integer, <1, >60, below allocated seats, or van missing",Combined capacity validation TRUE,Function throws capacity error.,"PASS — Threw ""Capacity must cover allocated seats and be between 1 and 60.""."
+WT-20,updateRoute,"Stop has a name but no time, or time but no name",Pair mismatch predicate TRUE,Function throws stop name/time error.,"PASS — Threw ""Enter both name and time for each stop.""."
+WT-21,updateRoute,Fewer than two stops or duplicate stop names,Minimum/uniqueness predicate TRUE,Function throws at-least-two-unique-stops error.,"PASS — Threw ""Add at least two uniquely named stops.""."
+WT-22,startTrip,No current trip; valid van and run,s.trip condition FALSE; van/run validation FALSE,Trip object created and notifications/audit recorded.,PASS — Trip created & notification posted.
+WT-23,startTrip,An active trip already exists,s.trip condition TRUE,Function throws trip-already-in-progress error.,"PASS — Threw ""A trip is already in progress.""."
+WT-24,startTrip,Unknown van or invalid run,Van/run validation TRUE,Function throws valid-van-and-run error.,"PASS — Threw ""Choose a valid van and run.""."
+WT-25,recordPayment,"Approved child, valid YYYY-MM month and amount within balance",Student condition FALSE; month regex TRUE; amount constraints pass,"Payment, notification and audit entries created.",PASS — Payment & notification recorded.
+WT-26,recordPayment,Missing/unapproved child,Student/approved-seat condition TRUE,Function throws approved-student error.,"PASS — Threw ""Choose an approved student.""."
+WT-27,recordPayment,Invalid month format or month outside 01–12,Month regex test FALSE,Function throws valid-month error.,"PASS — Threw ""Choose a valid fee month.""."
+WT-28,recordPayment,"Amount zero, negative, decimal or above balance",Integer/minimum/maximum validation fails,Function throws invalid-payment error.,"PASS — 0, 10.5, and 5000 all rejected with range error."
+WT-29,recordAttendance,Roster entry Waiting; kind board or absent,Entry exists and status condition permits action,Status becomes Boarded or Not present.,"PASS — Sara=Boarded, Hamza=Not present."
+WT-30,recordAttendance,Roster entry Boarded; kind drop,Drop-specific status condition permits action,Status becomes Dropped.,PASS — Sara=Dropped.
+WT-31,recordAttendance,"No entry, wrong initial status, or invalid transition",Entry/status guard condition TRUE,Function throws attendance-action-unavailable error.,PASS — Missing entry & invalid transition both threw guard error.
+WT-32,recordAttendance,Browser online,navigator.onLine TRUE,Notification is posted; pending flag is not set.,PASS — Notification posted online; pending flag not set.
+WT-33,recordAttendance,Browser offline,navigator.onLine FALSE,Entry is marked pending and event is queued.,PASS — Entry marked pending=true with 1 queued pendingEvent.
+WT-34,syncAttendance,Browser offline,navigator.onLine FALSE,Function returns immediately.,PASS — Returned immediately while offline; pending remains true.
+WT-35,syncAttendance,Online but no pending attendance,Online TRUE; pending-roster check FALSE,Function returns without synchronization.,PASS — Returned without duplicating alerts or toast.
+WT-36,syncAttendance,Online with pending attendance events,Online TRUE; pending-roster check TRUE,Events are posted; pendingEvents cleared and pending set FALSE.,PASS — Queued pendingEvents flushed to alerts; pending reset to false.
+WT-37,showSos,No active trip,if (!trip) TRUE,Function throws start-trip-before-alert error.,"PASS — Threw ""Start a trip before sending an emergency alert.""."
+WT-38,showSos,Active trip; user cancels SOS dialog,Trip exists; close event runs before send,No emergency report is added.,PASS — Cancelled cleanly; 0 reports added.
+WT-39,showSos,Active trip; send action while same trip remains active,Trip exists; send guard permits; trip ID check passes,"Emergency report, notification and audit entry are created.",PASS — Emergency report & audit entry created.
+WT-40,showSos,Trip ends or changes before alert is sent,Trip ID comparison fails inside Store.update,Error notification appears; no report is created for stale trip.,"PASS — Stale trip rejected; toast: ""That trip has ended."", no duplicate report."
