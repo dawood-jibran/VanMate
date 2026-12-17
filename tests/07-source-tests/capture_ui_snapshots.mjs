@@ -1,5 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 import vm from "node:vm";
 import { webcrypto } from "node:crypto";
 
@@ -118,11 +121,11 @@ if (!globalThis.crypto) globalThis.crypto = webcrypto;
 globalThis.FormData = class FormData { constructor(f) { this.e = []; const w = (n) => { for (const c of n.children) { if (["INPUT","SELECT","TEXTAREA"].includes(c.tagName) && c.attributes.name) this.e.push([c.attributes.name, c.value]); w(c); } }; w(f); } [Symbol.iterator]() { return this.e[Symbol.iterator](); } };
 globalThis.URL.createObjectURL = () => "blob:test"; globalThis.URL.revokeObjectURL = () => {};
 
-const base = "artifacts/file_generation/ttl=63d/intermediate/vanmate_app";
+const base = path.resolve(__dirname, "../../src");
 vm.runInThisContext(fs.readFileSync(path.join(base, "js/storage.js"), "utf8"));
 vm.runInThisContext(fs.readFileSync(path.join(base, "js/app.js"), "utf8"));
 
-const snapDir = "artifacts/file_generation/ttl=63d/intermediate/ui_snapshots";
+const snapDir = path.resolve(__dirname, "../06-evidence/ui_snapshots");
 fs.mkdirSync(snapDir, { recursive: true });
 function saveSnap(name) {
   fs.writeFileSync(path.join(snapDir, name + ".html"), JSON.stringify({ appHtml: appEl.innerHTML, toast: toastEl.textContent }));

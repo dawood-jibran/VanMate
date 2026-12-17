@@ -48,13 +48,32 @@ Unlike expensive enterprise school-bus fleet software requiring dedicated GPS ha
 VanMate is built using lightweight, zero-dependency **Vanilla HTML5, CSS3, and JavaScript (ES6+)** with client-side persistence (`localStorage`) for instant offline-first responsiveness on low-cost smartphones.
 
 ```text
-VanMate_WebApp/
-├── index.html          # Main application entry point & mobile-first viewport shell
-├── styles.css          # Responsive mobile-first styling, large touch targets & bilingual layout
-├── README.md           # Project documentation
-└── js/
-    ├── app.js          # Core UI views, role-based dashboards, trip workflows & business logic
-    └── storage.js      # Client-side state persistence, offline caching & data seeding
+VanMate/
+├── .github/workflows/
+│   └── deploy-pages.yml          # GitHub Actions workflow deploying src/ to GitHub Pages
+├── src/                          # Web application source (Vanilla HTML/CSS/JS)
+│   ├── index.html                # Main entry point & mobile-first viewport shell
+│   ├── css/
+│   │   └── styles.css            # Responsive mobile-first styling & design tokens
+│   └── js/
+│       ├── app.js                # Role-based dashboards, trip workflows & business logic
+│       └── storage.js            # Client-side state persistence & data seeding
+├── docs/                         # Specifications & design assets
+│   ├── srs/                      # VanMate SRS (DOCX & PDF)
+│   └── prototype/                # Figma prototype archive
+├── tests/                        # Software Testing & QA Submission (IEEE 829)
+│   ├── 01-test-planning/         # Software Test Plan
+│   ├── 02-test-cases/            # Black-box & white-box CSV suites
+│   ├── 03-test-execution/        # Execution logs
+│   ├── 04-defect-tracking/       # Bug report (DEF-01–DEF-04)
+│   ├── 05-coverage/              # V8 structural coverage summary
+│   ├── 06-evidence/screenshots/  # UI workflow verification screenshots
+│   ├── 07-source-tests/          # Reproducible Node.js test & snapshot scripts
+│   ├── 08-reports/               # Formatted testing report (DOCX)
+│   └── README.md                 # Testing overview & instructions
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
 ---
@@ -63,18 +82,22 @@ VanMate_WebApp/
 
 Because VanMate is built with pure HTML, CSS, and JavaScript, no build tools, Node.js packages, or backend servers are required to run the prototype:
 
-1. **Clone or extract** the `VanMate_WebApp` directory:
+1. **Clone** the repository:
    ```bash
-   git clone https://github.com/your-username/VanMate_WebApp.git
-   cd VanMate_WebApp
+   git clone https://github.com/dawood-jibran/VanMate.git
+   cd VanMate
    ```
 2. **Launch the application:**
-   - **Option A (Direct):** Double-click `index.html` to open it directly in Chrome, Edge, or any mobile browser.
-   - **Option B (Local Server):** Serve via VS Code Live Server or Python for local network mobile testing:
+   - **Option A (Direct):** Open `src/index.html` in Chrome, Edge, or any mobile browser.
+   - **Option B (Local Server):** Serve `src/` via VS Code Live Server or Python:
      ```bash
-     python -m http.server 8000
+     python -m http.server 8000 --directory src
      ```
      Then open `http://localhost:8000` in your browser (or use DevTools mobile view at `360px` width).
+3. **Run the automated test suite** (Node.js 18+):
+   ```bash
+   node tests/07-source-tests/run_tests.mjs
+   ```
 
 ---
 
@@ -88,7 +111,7 @@ Because VanMate is built with pure HTML, CSS, and JavaScript, no build tools, No
 ### ✅ Daily Trips & One-Hand Attendance
 - Generates an automatic daily trip roster excluding students reported absent.
 - Large, accessible UI buttons allow drivers to mark students as **Boarded**, **Not Present**, or **Dropped** in $\le 2$ **taps**.
-- **Offline Resiliency (`js/storage.js`):** Caches attendance actions locally during cellular dead zones and preserves state without data loss.
+- **Offline Resiliency (`src/js/storage.js`):** Caches attendance actions locally during cellular dead zones and preserves state without data loss.
 
 ### 📍 Geofenced Live Tracking & Alerts
 - Instant parent-specific notifications upon trip start, child boarding, safe drop-off, and delays.
@@ -141,7 +164,7 @@ VanMate enforces core operational rules negotiated to balance parent transparenc
 
 ## 🗄️ System Architecture & Data Entities
 
-Managed locally in `js/storage.js` and rendered dynamically via `js/app.js`:
+Managed locally in `src/js/storage.js` and rendered dynamically via `src/js/app.js`:
 
 - **`User`**: `user_id`, `full_name`, `phone_number`, `role`, `password_hash`
 - **`Van`**: `van_id`, `license_plate`, `seat_capacity`, `owner_id`, `driver_id`

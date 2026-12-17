@@ -1,0 +1,15 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node / dependencies
+node_modules/
+*.log
+
+# Local test outputs
+tests/06-evidence/ui_snapshots/
+tests/03-test-execution/local_test_results.json
+
+# Editor folders
+.vscode/
+.idea/
