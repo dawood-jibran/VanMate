@@ -1,8 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 import vm from "node:vm";
 import inspector from "node:inspector";
 import { webcrypto } from "node:crypto";
@@ -395,8 +392,8 @@ await postInspector("Profiler.enable");
 await postInspector("Profiler.startPreciseCoverage", { callCount: true, detailed: true });
 
 // Load storage.js and app.js
-const storagePath = path.resolve(__dirname, "../../src/js/storage.js");
-const appPath = path.resolve(__dirname, "../../src/js/app.js");
+const storagePath = path.resolve("artifacts/file_generation/ttl=63d/intermediate/vanmate_app/js/storage.js");
+const appPath = path.resolve("artifacts/file_generation/ttl=63d/intermediate/vanmate_app/js/app.js");
 
 const storageCode = fs.readFileSync(storagePath, "utf8");
 const appCode = fs.readFileSync(appPath, "utf8");
@@ -1131,7 +1128,7 @@ for (const script of covResult) {
 }
 
 fs.writeFileSync(
-  path.resolve(__dirname, "../03-test-execution/local_test_results.json"),
+  "artifacts/file_generation/ttl=63d/intermediate/test_results.json",
   JSON.stringify({ results, fileCov }, null, 2),
 );
 
