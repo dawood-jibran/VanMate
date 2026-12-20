@@ -1,0 +1,520 @@
+{
+  "executedAt": "2026-12-04T02:12:00+05:00",
+  "summary": {
+    "bb": "45/45 PASS",
+    "wt": "40/40 PASS",
+    "liveBrowser": "3/3 PASS"
+  },
+  "results": [
+    {
+      "id": "BB-01",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Session role=parent, hash=#/home, heading rendered."
+    },
+    {
+      "id": "BB-02",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Login rejected; alert: \"Invalid credentials. Check your email or phone and password.\""
+    },
+    {
+      "id": "BB-03",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Login rejected; alert: \"Invalid credentials. Check your email or phone and password.\""
+    },
+    {
+      "id": "BB-04",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "HTML5 required attribute blocked empty submission (NATIVE_VALIDATION: Field \"contact\" is required)."
+    },
+    {
+      "id": "BB-05",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Account created, toast: \"Account created. Sign in to continue.\", redirected to #/login/parent."
+    },
+    {
+      "id": "BB-06",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Duplicate rejected; alert: \"An account already uses those details for this role.\""
+    },
+    {
+      "id": "BB-07",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "HTML5 minlength=8 blocked 7-char password (NATIVE_VALIDATION: Field \"password\" shorter than minlength=8)."
+    },
+    {
+      "id": "BB-08",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Session cleared; navigated to #/welcome."
+    },
+    {
+      "id": "BB-09",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Child \"Hira Ali\" saved; redirected to #/children."
+    },
+    {
+      "id": "BB-10",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "HTML5 required blocked blank name (NATIVE_VALIDATION: Field \"name\" is required)."
+    },
+    {
+      "id": "BB-11",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Filtered results show VM-204 and exclude VM-317."
+    },
+    {
+      "id": "BB-12",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Displayed \"No matching vans\"."
+    },
+    {
+      "id": "BB-13",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Pending seat request created for Bilal; redirected to #/requests."
+    },
+    {
+      "id": "BB-14",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Duplicate rejected; alert: \"This child already has a seat or a pending request.\""
+    },
+    {
+      "id": "BB-15",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Displayed \"Van full\" badge and disabled Request seat button."
+    },
+    {
+      "id": "BB-16",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Rejected invalid stop; alert: \"Choose a valid child, van and pickup stop.\""
+    },
+    {
+      "id": "BB-17",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Seat status updated to Approved; toast: \"Seat approved. Roster updated.\""
+    },
+    {
+      "id": "BB-18",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Seat status updated to Rejected; toast: \"Request rejected.\""
+    },
+    {
+      "id": "BB-19",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Active trip created for VM-204 Morning; navigated to #/active-trip."
+    },
+    {
+      "id": "BB-20",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Blocked duplicate trip start; UI displays \"Trip already active\"."
+    },
+    {
+      "id": "BB-21",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Sara Ali marked Boarded."
+    },
+    {
+      "id": "BB-22",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Hamza Shah marked Not present."
+    },
+    {
+      "id": "BB-23",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Sara Ali marked Dropped."
+    },
+    {
+      "id": "BB-24",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Mark dropped button is not rendered for Waiting students."
+    },
+    {
+      "id": "BB-25",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Trip archived to trips[0]; active trip cleared; navigated to #/trip-record/ffb9c914-bfef-4659-b868-c4e4a27cde7c."
+    },
+    {
+      "id": "BB-26",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Absence saved with status \"Confirmed\" for 2026-12-04."
+    },
+    {
+      "id": "BB-27",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Past date rejected; alert: \"Choose an approved rider, a valid date and a run.\""
+    },
+    {
+      "id": "BB-28",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Duplicate absence rejected; alert: \"This absence was already reported.\""
+    },
+    {
+      "id": "BB-29",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Absence form withheld; displayed \"No approved seats\"."
+    },
+    {
+      "id": "BB-30",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Absence recorded as \"Late notice\"; toast: \"Late notice saved. The driver is not obliged to wait.\""
+    },
+    {
+      "id": "BB-31",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Partial payment PKR 500 recorded; remaining balance PKR 1,000."
+    },
+    {
+      "id": "BB-32",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "HTML5 min=1 blocked zero payment (NATIVE_VALIDATION: Field \"amount\" < min=1)."
+    },
+    {
+      "id": "BB-33",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "HTML5 min=1 blocked negative payment (NATIVE_VALIDATION: Field \"amount\" < min=1)."
+    },
+    {
+      "id": "BB-34",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Overpayment rejected; alert: \"Enter an amount between PKR 1 and the remaining balance of PKR 1,000.\""
+    },
+    {
+      "id": "BB-35",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Exact balance PKR 1,000 recorded; remaining balance is PKR 0."
+    },
+    {
+      "id": "BB-36",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Receipt VM-R108 displayed for Sara Ali."
+    },
+    {
+      "id": "BB-37",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Displayed \"Page unavailable\" fallback."
+    },
+    {
+      "id": "BB-38",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Report logged; toast: \"Your report was sent to transport management.\""
+    },
+    {
+      "id": "BB-39",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "HTML5 required blocked empty complaint (NATIVE_VALIDATION: Field \"detail\" is required)."
+    },
+    {
+      "id": "BB-40",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Announcement stored and targeted to van parents."
+    },
+    {
+      "id": "BB-41",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Fees report generated on #/results showing VM-R108."
+    },
+    {
+      "id": "BB-42",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Reversed date range rejected; alert: \"The start date must come before the end date.\""
+    },
+    {
+      "id": "BB-43",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "SOS button absent without active trip; direct call throws \"Start a trip before sending an emergency alert.\"."
+    },
+    {
+      "id": "BB-44",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "SOS dialog closed on Cancel; 0 emergency reports created."
+    },
+    {
+      "id": "BB-45",
+      "group": "BB",
+      "status": "PASS",
+      "actual": "Emergency report and alert recorded (\"Flat tire\")."
+    },
+    {
+      "id": "WT-01",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Demo session created for driver; navigated to #/home."
+    },
+    {
+      "id": "WT-02",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Invalid credentials. Check your email or phone and password.\"."
+    },
+    {
+      "id": "WT-03",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Hash matched; session stored for Test User."
+    },
+    {
+      "id": "WT-04",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Hash mismatch threw \"Invalid credentials. Check your email or phone and password.\"."
+    },
+    {
+      "id": "WT-05",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Choose a sign-in role.\"."
+    },
+    {
+      "id": "WT-06",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Salt & SHA-256 hash generated and account appended."
+    },
+    {
+      "id": "WT-07",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Choose a role and use at least eight characters for the password.\"."
+    },
+    {
+      "id": "WT-08",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Enter a valid email address or phone number.\"."
+    },
+    {
+      "id": "WT-09",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Duplicate threw \"An account already uses those details for this role.\"."
+    },
+    {
+      "id": "WT-10",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Pending seat inserted."
+    },
+    {
+      "id": "WT-11",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Choose a valid child, van and pickup stop.\"."
+    },
+    {
+      "id": "WT-12",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"This van is full.\"."
+    },
+    {
+      "id": "WT-13",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"This child already has a seat or a pending request.\"."
+    },
+    {
+      "id": "WT-14",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Returned \"Confirmed\" and inserted absence."
+    },
+    {
+      "id": "WT-15",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Choose an approved rider, a valid date and a run.\"."
+    },
+    {
+      "id": "WT-16",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"This absence was already reported.\"."
+    },
+    {
+      "id": "WT-17",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Returned \"Late notice\"."
+    },
+    {
+      "id": "WT-18",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Van capacity=15, route=\"Updated Run\"."
+    },
+    {
+      "id": "WT-19",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Capacity must cover allocated seats and be between 1 and 60.\"."
+    },
+    {
+      "id": "WT-20",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Enter both name and time for each stop.\"."
+    },
+    {
+      "id": "WT-21",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Add at least two uniquely named stops.\"."
+    },
+    {
+      "id": "WT-22",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Trip created & notification posted."
+    },
+    {
+      "id": "WT-23",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"A trip is already in progress.\"."
+    },
+    {
+      "id": "WT-24",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Choose a valid van and run.\"."
+    },
+    {
+      "id": "WT-25",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Payment & notification recorded."
+    },
+    {
+      "id": "WT-26",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Choose an approved student.\"."
+    },
+    {
+      "id": "WT-27",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Choose a valid fee month.\"."
+    },
+    {
+      "id": "WT-28",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "0, 10.5, and 5000 all rejected with range error."
+    },
+    {
+      "id": "WT-29",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Sara=Boarded, Hamza=Not present."
+    },
+    {
+      "id": "WT-30",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Sara=Dropped."
+    },
+    {
+      "id": "WT-31",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Missing entry & invalid transition both threw guard error."
+    },
+    {
+      "id": "WT-32",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Notification posted online; pending flag not set."
+    },
+    {
+      "id": "WT-33",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Entry marked pending=true with 1 queued pendingEvent."
+    },
+    {
+      "id": "WT-34",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Returned immediately while offline; pending remains true."
+    },
+    {
+      "id": "WT-35",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Returned without duplicating alerts or toast."
+    },
+    {
+      "id": "WT-36",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Queued pendingEvents flushed to alerts; pending reset to false."
+    },
+    {
+      "id": "WT-37",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Threw \"Start a trip before sending an emergency alert.\"."
+    },
+    {
+      "id": "WT-38",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Cancelled cleanly; 0 reports added."
+    },
+    {
+      "id": "WT-39",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Emergency report & audit entry created."
+    },
+    {
+      "id": "WT-40",
+      "group": "WT",
+      "status": "PASS",
+      "actual": "Stale trip rejected; toast: \"That trip has ended.\", no duplicate report."
+    }
+  ]
+}

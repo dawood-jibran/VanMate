@@ -1,0 +1,18 @@
+{
+  "tool": "Node.js v18.20.4 V8 Inspector Profiler",
+  "files": {
+    "js/storage.js": {
+      "statements": "126/127 (99.2%)",
+      "v8_blocks": "16/17 (94.1%)"
+    },
+    "js/app.js": {
+      "statements": "1716/2039 (84.2%)",
+      "v8_blocks": "456/567 (80.4%)"
+    }
+  },
+  "total": {
+    "statements": "1842/2166 (85.0%)",
+    "v8_blocks": "472/584 (80.8%)",
+    "functions": "66/67 (98.5%)"
+  }
+}
