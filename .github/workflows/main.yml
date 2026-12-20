@@ -4,7 +4,7 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "VanMate V1/**"
+      - "VanMate V1.5/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
