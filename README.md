@@ -1,27 +1,27 @@
-# VanMate — Pick-and-Drop Van Manager
+# VanMate — Smart Campus & School Transport Manager
 
-A zero-dependency web application for managing Faisalabad-to-FAST-NUCES Chiniot-Faisalabad pick-and-drop van services, built as a Software Engineering (**SE1001, Fall 2026**) course project.
+A web-based transport management platform for coordinating pick-and-drop van services (Faisalabad to FAST-NUCES Chiniot-Faisalabad), built as a Software Engineering (**SE1001, Fall 2026**) course project.
 
 [License: MIT](https://www.google.com/search?q=LICENSE)
-[](#tech-stack)
-[](#releases)
-
-**Live Demo:** [dawood-jibran.github.io/VanMate](https://dawood-jibran.github.io/VanMate/)  
 
 ## Overview
 
-VanMate replaces manual spreadsheet and group-chat coordination for university pick-and-drop transport with a mobile-first, role-based web interface. Both **V1** and **V1.5** run entirely in the browser using `localStorage` for persistence, offline caching, and sample data seeding—with no backend server or build step required.
+VanMate replaces manual notebooks, spreadsheets, and WhatsApp groups with a unified, role-based platform for transport coordination. This repository preserves all three major iterations of the project:
 
-### What's New in Version 1.5
-- **Redesigned Blue & Obsidian UI:** Updated visual identity (`#2554ff` primary blue and `#111318` obsidian surface with Manrope typography) titled *VanMate — School Transport*.
-- **Welcome & Auth Flow:** Dedicated landing/welcome screen, tabbed sign-in/auth card shell, and QR-ready container styling.
-- **Improved Responsive Layout:** Sticky sidebar drawer on desktop that collapses into a mobile menu toggle below `780px`, plus refreshed hero clock, route timeline nodes, and print styles.
+- **VanMate V2 (`VanMate V2/`):** Full-stack **React 19 + Vite 6 + Express 4 + SQLite** platform with four dedicated role portals (**Parent**, **Driver**, **Van Owner**, and **Transport Admin**), authentication, REST API, live route tracking, fee receipts, analytics, and an SOS emergency workflow.
+- **VanMate V1.5 (`VanMate V1.5/`):** Static, browser-only UI redesign (*VanMate — School Transport*) with a blue/obsidian visual theme (`#2554ff` / `#111318`), welcome & tabbed auth shell, and collapsible sidebar drawer.
+- **VanMate V1 (`VanMate V1/`):** Original zero-dependency HTML/CSS/JS prototype running on browser `localStorage`, paired with the SRS document, QA testing suite, and Figma prototype.
 
-### Core Highlights
-- **Role-Based Dashboards:** Dedicated workflows supporting four role boundaries (including Student/Parent, Driver, and Van Owner views).
-- **Trip & Transport Workflows:** Manage routes, trips, and day-to-day pick-and-drop coordination in one place.
-- **Client-Side Persistence:** Browser `localStorage` state management, offline caching, and automatic sample data seeding via `js/storage.js`.
-- **Responsive Design:** Mobile-first layout designed to work smoothly across phones, tablets, and desktops.
+## What's New in Version 2.0
+
+- **Three-Layer Full-Stack Architecture:** React 19 SPA (`app/client/`), Node.js + Express 4 REST API (`app/server/`), and embedded SQLite (`node:sqlite` / `DatabaseSync`) with automatic schema creation and demo data seeding.
+- **Authentication & Role-Based Access:** Salted `scrypt` password hashing, `Bearer` HMAC-SHA256 tokens, `requireRole` middleware, and seeded demo accounts across all four roles (`parent`, `driver`, `owner`, `admin`).
+- **Fleet, Routes & Seat Management:** Register and edit vans with ordered stops, assign drivers, process seat requests (`Pending`, `Approved`, `Rejected`), and enforce capacity guards (`base_occupied + approved_seats <= capacity`).
+- **Trips, Attendance & Afternoon Reversal:** Start and complete Morning/Afternoon runs (afternoon runs automatically reverse the morning stop order), mark student attendance (`Waiting`, `Boarded`, `Dropped`, `Not present`), bulk drop-off, advance live stops, and broadcast delay notices.
+- **Absence Cutoff Rules:** Morning notices after `07:00` and Afternoon notices after `12:00` (or while a trip is active) are flagged `Late notice`; earlier `Confirmed` absences are automatically excluded from the driver's pickup roster.
+- **SOS Emergency Workflow:** 5-second cancellable driver SOS countdown that logs an `Emergency` report, writes an audit entry, and alerts linked parents, the Van Owner, and the Transport Admin.
+- **Fees, Alerts, Reports & Analytics:** Record monthly payments with unique `VM-Rxxxx` printable receipts, send fee reminders and announcements, review complaints/safety incidents, inspect timestamped audit logs, and view financial/attendance analytics.
+- **UI & Theming:** Light/dark mode toggle, SVG route tracking, analytics charts, and Manrope typography.
 
 ## Repository Structure
 
@@ -47,50 +47,78 @@ VanMate/
 │   ├── js/
 │   │   ├── app.js
 │   │   └── storage.js
-│   ├── VanMate V1.zip
 │   ├── index.html
 │   └── styles.css
 ├── VanMate V1.5/
 │   ├── js/
 │   │   ├── app.js
 │   │   └── storage.js
-│   ├── VanMate - V1.5.zip
 │   ├── index.html
 │   └── styles.css
+├── VanMate V2/
+│   ├── Docs/
+│   │   ├── API-REFERENCE.md
+│   │   └── SYSTEM-ARCHITECTURE.md
+│   ├── app/
+│   │   ├── client/          # React 19 + Vite 6 frontend
+│   │   └── server/          # Express 4 + SQLite backend & API tests
+│   └── package.json
+├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
 | Path | Description |
 | :--- | :--- |
-| `VanMate V1/` | Original Version 1 web app (`index.html`, `styles.css`, `js/app.js`, `js/storage.js`, `VanMate V1.zip`) |
-| `VanMate V1.5/` | Updated Version 1.5 web app with redesigned blue/obsidian UI (`index.html`, `styles.css`, `js/app.js`, `js/storage.js`, `VanMate - V1.5.zip`) |
+| `VanMate V2/` | Full-stack React + Express + SQLite platform (`app/client/`, `app/server/`, `Docs/`, `package.json`) |
+| `VanMate V1.5/` | Static UI redesign (*VanMate — School Transport*, blue/obsidian theme, `localStorage`) |
+| `VanMate V1/` | Original standalone browser prototype (`localStorage`) |
 | `Documentation/SRS Document/` | Software Requirements Specification (`.docx` and `.pdf`) |
 | `Documentation/V1 Testing/` | V1 QA test plan, test cases, defect log, coverage reports, screenshots, and final report |
 | `Prototype/VanMate-V1-FIgma-Prototype.fig.zip` | Figma prototype archive for Version 1 |
+| `.gitignore` | Ignores build artifacts, dependencies, local database files, and environment files |
+
+*Note: Release `.zip` archives are attached on the [Releases](https://github.com/dawood-jibran/VanMate/releases) page rather than stored inside `main`.*
 
 ## Tech Stack
 
-- **Markup & Styling:** HTML5, CSS3 (responsive mobile-first design)
-- **Logic:** Vanilla JavaScript (ES6+)
-- **Storage:** Browser `localStorage`
-- **Design & Prototyping:** Figma
-
-No package manager, bundler, or external runtime dependencies are required.
+| Version | Frontend | Backend & Storage | Tools & Design |
+| :--- | :--- | :--- | :--- |
+| **V2** | React 19, Vite 6, Lucide React, CSS3 | Node.js, Express 4, SQLite (`node:sqlite`), HMAC-SHA256 / `scrypt` | Node test runner (`node --test`) |
+| **V1 / V1.5** | HTML5, CSS3, Vanilla JavaScript (ES6+) | Browser `localStorage` (no backend or build step) | Figma (V1 prototype) |
 
 ## Getting Started
 
-### Option 1: Download a Release Archive
-1. Go to the **Releases** section of this repository.
-2. Download **`VanMate - V1.5.zip`** for the latest UI (or **`VanMate V1.zip`** for the original Version 1).
-3. Extract the archive and open `index.html` in any modern web browser.
+### Running VanMate V2 (Full-Stack)
 
-### Option 2: Clone the Repository
-```bash
-git clone https://github.com/dawood-jibran/VanMate.git
-cd VanMate/"VanMate V1.5"   # or: cd VanMate/"VanMate V1"
-```
-Open `index.html` directly in your browser (or serve the folder with a local static server such as VS Code Live Server).
+1. **Clone the repository** (or download `VanMate.-.V2.zip` from [Releases](https://github.com/dawood-jibran/VanMate/releases)):
+   ```bash
+   git clone https://github.com/dawood-jibran/VanMate.git
+   cd VanMate/"VanMate V2"
+   ```
+2. **Install dependencies, build the frontend, and start the server:**
+   ```bash
+   npm run install:all
+   npm run build
+   npm start
+   ```
+3. **Development mode** (run in two terminals):
+   ```bash
+   npm run dev:server
+   npm run dev:client
+   ```
+4. **Run the API test suite:**
+   ```bash
+   npm run test:api
+   ```
+
+The SQLite database (`app/server/data/vanmate.db`) is created and seeded automatically on first launch. See [VanMate V2/Docs/API-REFERENCE.md](https://www.google.com/search?q=VanMate%2520V2%2FDocs%2FAPI-REFERENCE.md) and [VanMate V2/Docs/SYSTEM-ARCHITECTURE.md](https://www.google.com/search?q=VanMate%2520V2%2FDocs%2FSYSTEM-ARCHITECTURE.md) for full details.
+
+> **Hosting note:** Because V2 includes a Node.js + SQLite backend, it runs locally or on a Node host (e.g., Render/Railway) rather than GitHub Pages.
+
+### Running VanMate V1 or V1.5 (Static)
+
+Download `VanMate.-.V1.5.zip` or `VanMate.V1.zip` from [Releases](https://github.com/dawood-jibran/VanMate/releases) (or navigate to `VanMate V1.5/` / `VanMate V1/` after cloning) and open `index.html` directly in any modern browser.
 
 ## Testing & Quality Assurance (Version 1)
 
@@ -103,15 +131,18 @@ Full QA documentation for Version 1 is available in [Documentation/V1 Testing/](
 - **UI Evidence:** 10 workflow screenshots inside `Documentation/V1 Testing/6. Evidence/screenshots/`
 - **Summary Report:** [VanMate-V1 Testing Report.docx](https://www.google.com/search?q=Documentation%2FV1%2520Testing%2FVanMate-V1%2520Testing%2520Report.docx)
 
+For Version 2, automated REST API tests are located in `VanMate V2/app/server/test/api.test.js` and run via `npm run test:api`.
+
 ## Releases
 
-- **`v1.5.0`** — Redesigned *VanMate — School Transport* web app (`VanMate V1.5/`) featuring the blue/obsidian theme, welcome screen, tabbed auth shell, collapsible sidebar drawer, and updated route timeline.
-- **`v1.0.0`** — Initial standalone Version 1 web app release (`VanMate V1/`), paired with SRS documentation, QA testing submission, and Figma prototype archive.
+- **[`v2.0.0`](https://github.com/dawood-jibran/VanMate/releases/tag/v2.0.0)** *(Latest)* — Full-stack *Smart Campus & School Transport* platform (`VanMate V2/`) built with React 19, Vite, Express, and SQLite.
+- **[v1.5.0](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2FVanMate%2Freleases%2Ftag%2Fv1.5.0)** — Redesigned *VanMate — School Transport* static web app (`VanMate V1.5/`) with blue/obsidian theme and responsive sidebar drawer.
+- **[v1.0.0](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2FVanMate%2Freleases%2Ftag%2Fv1.0.0)** — Initial standalone static prototype (`VanMate V1/`), SRS document, QA testing submission, and Figma prototype archive.
 
-## Future Roadmap (Out of Scope for v1.x)
+## Future Roadmap
 
-- Backend API and cloud database integration for multi-device synchronization
-- Real-time GPS live tracking for active routes
+- Cloud deployment and managed database hosting for V2
+- Live device GPS streaming (replacing simulated stop progression)
 - Automated push/SMS notifications for parents and students
 
 ## Team
