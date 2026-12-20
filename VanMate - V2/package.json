@@ -1,0 +1,14 @@
+{
+  "name": "vanmate-v2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "VanMate v2 — Smart Campus & School Transport Management System (React + Express + SQLite)",
+  "scripts": {
+    "install:all": "npm --prefix app/server install && npm --prefix app/client install",
+    "dev:server": "npm --prefix app/server run dev",
+    "dev:client": "npm --prefix app/client run dev",
+    "build": "npm --prefix app/client run build",
+    "start": "node app/server/src/index.js",
+    "test:api": "node --test app/server/test/api.test.js"
+  }
+}
