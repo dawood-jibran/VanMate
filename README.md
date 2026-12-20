@@ -8,20 +8,20 @@ A zero-dependency web application for managing Faisalabad-to-FAST-NUCES Chiniot-
 
 **Live Demo:** [dawood-jibran.github.io/VanMate](https://dawood-jibran.github.io/VanMate/)  
 
-
----
-
 ## Overview
 
-VanMate replaces manual spreadsheet and group-chat coordination for university pick-and-drop transport with a mobile-first, role-based web interface. It runs entirely in the browser using `localStorage` for persistence, offline caching, and initial sample data seeding—with no backend server or build step required.
+VanMate replaces manual spreadsheet and group-chat coordination for university pick-and-drop transport with a mobile-first, role-based web interface. Both **V1** and **V1.5** run entirely in the browser using `localStorage` for persistence, offline caching, and sample data seeding—with no backend server or build step required.
 
-### Key Highlights
+### What's New in Version 1.5
+- **Redesigned Blue & Obsidian UI:** Updated visual identity (`#2554ff` primary blue and `#111318` obsidian surface with Manrope typography) titled *VanMate — School Transport*.
+- **Welcome & Auth Flow:** Dedicated landing/welcome screen, tabbed sign-in/auth card shell, and QR-ready container styling.
+- **Improved Responsive Layout:** Sticky sidebar drawer on desktop that collapses into a mobile menu toggle below `780px`, plus refreshed hero clock, route timeline nodes, and print styles.
+
+### Core Highlights
 - **Role-Based Dashboards:** Dedicated workflows supporting four role boundaries (including Student/Parent, Driver, and Van Owner views).
 - **Trip & Transport Workflows:** Manage routes, trips, and day-to-day pick-and-drop coordination in one place.
-- **Client-Side Persistence:** Browser `localStorage` state management, offline caching, and automatic sample data seeding via `storage.js`.
+- **Client-Side Persistence:** Browser `localStorage` state management, offline caching, and automatic sample data seeding via `js/storage.js`.
 - **Responsive Design:** Mobile-first layout designed to work smoothly across phones, tablets, and desktops.
-
----
 
 ## Repository Structure
 
@@ -50,22 +50,24 @@ VanMate/
 │   ├── VanMate V1.zip
 │   ├── index.html
 │   └── styles.css
+├── VanMate V1.5/
+│   ├── js/
+│   │   ├── app.js
+│   │   └── storage.js
+│   ├── VanMate - V1.5.zip
+│   ├── index.html
+│   └── styles.css
 ├── LICENSE
 └── README.md
 ```
 
 | Path | Description |
 | :--- | :--- |
-| `VanMate V1/index.html` | Main application entry point |
-| `VanMate V1/styles.css` | Responsive, mobile-first styling |
-| `VanMate V1/js/app.js` | Core UI views, role-based dashboards, trip workflows, and business logic |
-| `VanMate V1/js/storage.js` | Client-side `localStorage` persistence, offline caching, and data seeding |
-| `VanMate V1/VanMate V1.zip` | Packaged standalone archive for the v1.0.0 release |
+| `VanMate V1/` | Original Version 1 web app (`index.html`, `styles.css`, `js/app.js`, `js/storage.js`, `VanMate V1.zip`) |
+| `VanMate V1.5/` | Updated Version 1.5 web app with redesigned blue/obsidian UI (`index.html`, `styles.css`, `js/app.js`, `js/storage.js`, `VanMate - V1.5.zip`) |
 | `Documentation/SRS Document/` | Software Requirements Specification (`.docx` and `.pdf`) |
-| `Documentation/V1 Testing/` | QA test plan, test cases, defect log, coverage reports, screenshots, and final report |
+| `Documentation/V1 Testing/` | V1 QA test plan, test cases, defect log, coverage reports, screenshots, and final report |
 | `Prototype/VanMate-V1-FIgma-Prototype.fig.zip` | Figma prototype archive for Version 1 |
-
----
 
 ## Tech Stack
 
@@ -76,25 +78,21 @@ VanMate/
 
 No package manager, bundler, or external runtime dependencies are required.
 
----
-
 ## Getting Started
 
-### Option 1: Download the Release Archive
-1. Go to the **Releases** section of this repository and download **`VanMate V1.zip`** (also available directly inside `VanMate V1/`).
-2. Extract the archive.
-3. Open `index.html` in any modern web browser.
+### Option 1: Download a Release Archive
+1. Go to the **Releases** section of this repository.
+2. Download **`VanMate - V1.5.zip`** for the latest UI (or **`VanMate V1.zip`** for the original Version 1).
+3. Extract the archive and open `index.html` in any modern web browser.
 
 ### Option 2: Clone the Repository
 ```bash
 git clone https://github.com/dawood-jibran/VanMate.git
-cd VanMate/"VanMate V1"
+cd VanMate/"VanMate V1.5"   # or: cd VanMate/"VanMate V1"
 ```
-Open `index.html` directly in your browser (or serve the `VanMate V1` folder with a local static server such as VS Code Live Server).
+Open `index.html` directly in your browser (or serve the folder with a local static server such as VS Code Live Server).
 
----
-
-## Testing & Quality Assurance
+## Testing & Quality Assurance (Version 1)
 
 Full QA documentation for Version 1 is available in [Documentation/V1 Testing/](https://www.google.com/search?q=Documentation%2FV1%2520Testing%2F):
 
@@ -105,21 +103,16 @@ Full QA documentation for Version 1 is available in [Documentation/V1 Testing/](
 - **UI Evidence:** 10 workflow screenshots inside `Documentation/V1 Testing/6. Evidence/screenshots/`
 - **Summary Report:** [VanMate-V1 Testing Report.docx](https://www.google.com/search?q=Documentation%2FV1%2520Testing%2FVanMate-V1%2520Testing%2520Report.docx)
 
----
-
 ## Releases
 
+- **`v1.5.0`** — Redesigned *VanMate — School Transport* web app (`VanMate V1.5/`) featuring the blue/obsidian theme, welcome screen, tabbed auth shell, collapsible sidebar drawer, and updated route timeline.
 - **`v1.0.0`** — Initial standalone Version 1 web app release (`VanMate V1/`), paired with SRS documentation, QA testing submission, and Figma prototype archive.
 
----
-
-## Future Roadmap (Out of Scope for v1.0)
+## Future Roadmap (Out of Scope for v1.x)
 
 - Backend API and cloud database integration for multi-device synchronization
 - Real-time GPS live tracking for active routes
 - Automated push/SMS notifications for parents and students
-
----
 
 ## Team
 
@@ -129,8 +122,6 @@ Developed for **SE1001 — Software Engineering (Fall 2026)** at the National Un
 | :--- | :--- | :--- |
 | **Muhammad Dawood** | `25F-3002` | BSE-3B |
 | **Dawood Khalid** | `25F-3060` | BSE-3B |
-
----
 
 ## License
 
