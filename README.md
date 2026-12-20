@@ -26,7 +26,7 @@ VanMate replaces manual notebooks, spreadsheets, and WhatsApp groups with a unif
 ## Repository Structure
 
 ```text
-VanMate/
+vanmate-transport-manager/
 ├── Documentation/
 │   ├── SRS Document/
 │   │   ├── VanMate SRS.docx
@@ -78,7 +78,7 @@ VanMate/
 | `Prototype/VanMate-V1-FIgma-Prototype.fig.zip` | Figma prototype archive for Version 1 |
 | `.gitignore` | Ignores build artifacts, dependencies, local database files, and environment files |
 
-*Note: Release `.zip` archives are attached on the [Releases](https://github.com/dawood-jibran/VanMate/releases) page rather than stored inside `main`.*
+*Note: Release `.zip` archives are attached on the [Releases](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2Fvanmate-transport-manager%2Freleases) page rather than stored inside `main`.*
 
 ## Tech Stack
 
@@ -91,10 +91,10 @@ VanMate/
 
 ### Running VanMate V2 (Full-Stack)
 
-1. **Clone the repository** (or download `VanMate.-.V2.zip` from [Releases](https://github.com/dawood-jibran/VanMate/releases)):
+1. **Clone the repository** (or download `VanMate.-.V2.zip` from [Releases](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2Fvanmate-transport-manager%2Freleases)):
    ```bash
-   git clone https://github.com/dawood-jibran/VanMate.git
-   cd VanMate/"VanMate V2"
+   git clone https://github.com/dawood-jibran/vanmate-transport-manager.git
+   cd vanmate-transport-manager/"VanMate V2"
    ```
 2. **Install dependencies, build the frontend, and start the server:**
    ```bash
@@ -118,7 +118,7 @@ The SQLite database (`app/server/data/vanmate.db`) is created and seeded automat
 
 ### Running VanMate V1 or V1.5 (Static)
 
-Download `VanMate.-.V1.5.zip` or `VanMate.V1.zip` from [Releases](https://github.com/dawood-jibran/VanMate/releases) (or navigate to `VanMate V1.5/` / `VanMate V1/` after cloning) and open `index.html` directly in any modern browser.
+Download `VanMate.-.V1.5.zip` or `VanMate.V1.zip` from [Releases](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2Fvanmate-transport-manager%2Freleases) (or navigate to `VanMate V1.5/` / `VanMate V1/` after cloning) and open `index.html` directly in any modern browser.
 
 ## Testing & Quality Assurance (Version 1)
 
@@ -135,9 +135,9 @@ For Version 2, automated REST API tests are located in `VanMate V2/app/server/te
 
 ## Releases
 
-- **[`v2.0.0`](https://github.com/dawood-jibran/VanMate/releases/tag/v2.0.0)** *(Latest)* — Full-stack *Smart Campus & School Transport* platform (`VanMate V2/`) built with React 19, Vite, Express, and SQLite.
-- **[v1.5.0](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2FVanMate%2Freleases%2Ftag%2Fv1.5.0)** — Redesigned *VanMate — School Transport* static web app (`VanMate V1.5/`) with blue/obsidian theme and responsive sidebar drawer.
-- **[v1.0.0](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2FVanMate%2Freleases%2Ftag%2Fv1.0.0)** — Initial standalone static prototype (`VanMate V1/`), SRS document, QA testing submission, and Figma prototype archive.
+- **[v2.0.0](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2Fvanmate-transport-manager%2Freleases%2Ftag%2Fv2.0.0)** *(Latest)* — Full-stack *Smart Campus & School Transport* platform (`VanMate V2/`) built with React 19, Vite, Express, and SQLite.
+- **[v1.5.0](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2Fvanmate-transport-manager%2Freleases%2Ftag%2Fv1.5.0)** — Redesigned *VanMate — School Transport* static web app (`VanMate V1.5/`) with blue/obsidian theme and responsive sidebar drawer.
+- **[v1.0.0](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdawood-jibran%2Fvanmate-transport-manager%2Freleases%2Ftag%2Fv1.0.0)** — Initial standalone static prototype (`VanMate V1/`), SRS document, QA testing submission, and Figma prototype archive.
 
 ## Future Roadmap
 
